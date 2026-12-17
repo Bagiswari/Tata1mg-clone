@@ -488,7 +488,7 @@ function initCatalogue() {
             meta: meta.join(' · '),
             group: group.getAttribute('data-name'),
             icon: group.getAttribute('data-icon'),
-            boost: card.classList.contains('cat-card--priced') ? 1 : 0 // priced (most booked) items first on ties
+            boost: card.classList.contains('cat-card--popular') ? 1 : 0 // most booked (homepage) items first on ties
         };
     });
     var groupIndex = groups.map(function(g) {
@@ -695,7 +695,7 @@ function initHeroSearch() {
             groups.forEach(function(g) {
                 var extra = g.name + ' ' + (g.keywords || []).join(' ');
                 g.packages.forEach(function(p) {
-                    packages.push({ icon: g.icon, name: p.name, meta: facts(p), pill: g.name, extra: extra, boost: p.price ? 1 : 0,
+                    packages.push({ icon: g.icon, name: p.name, meta: facts(p), pill: g.name, extra: extra, boost: p.popular ? 1 : 0,
                                     href: p.url || '/health-packages/?item=p-' + slugify(p.name) });
                 });
             });

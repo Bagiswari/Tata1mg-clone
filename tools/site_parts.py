@@ -165,8 +165,9 @@ def homepage_cards():
 def price_html(p, indent):
     pad = ' ' * indent
     out = f'{pad}<div class="price-section">\n{pad}    <span class="current-price">{p["price"]}</span>\n'
-    if p.get('original'):
-        out += f'{pad}    <span class="original-price">{p["original"]}</span>\n'
+    mrp = p.get('original') or p.get('mrp')  # crossed-out MRP, only when there is a discounted price
+    if mrp:
+        out += f'{pad}    <span class="original-price">{mrp}</span>\n'
     if p.get('discount'):
         out += f'{pad}    <span class="discount-badge">{p["discount"]}</span>\n'
     return out + f'{pad}</div>\n'
@@ -175,8 +176,8 @@ def price_html(p, indent):
 def card(item, *, card_id, group, group_name, icon_name, noun='test', search_extra='', extra_class=''):
     """One test or package card.
 
-    item: name, about, tests, reports, includes (packages), price/original/discount (priced items),
-          url (detail page, optional).
+    item: name, about, tests, reports, includes (packages), price, original or mrp, discount,
+          url (detail page, optional), popular (homepage "most booked" item: listed first in search).
     """
     name = item['name']
     title = f'<a href="{item["url"]}">{esc(name)}</a>' if item.get('url') else esc(name)
@@ -187,7 +188,7 @@ def card(item, *, card_id, group, group_name, icon_name, noun='test', search_ext
         meta.append(f'<li>{icon("clock")}Reports in {esc(item["reports"])}</li>')
     includes = item.get('includes') or []
     search = norm(' '.join([name, group_name, search_extra, ' '.join(includes)]))
-    classes = ' '.join(filter(None, ['cat-card', noun == 'package' and 'cat-card--pkg', item.get('price') and 'cat-card--priced', extra_class]))
+    classes = ' '.join(filter(None, ['cat-card', noun == 'package' and 'cat-card--pkg', item.get('popular') and 'cat-card--popular', extra_class]))
 
     out = f'''                <article class="{classes}" id="{card_id}" data-group="{group}" data-search="{esc(search)}">
                     <span class="cat-card__type">{icon(icon_name)}{esc(group_name)}</span>

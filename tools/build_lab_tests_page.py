@@ -65,7 +65,7 @@ def build():
     by_id = {c['id']: c for c in cats}
     official = {t['name']: t for c in cats for t in c['tests']}
 
-    priced = {}  # official name → homepage price fields
+    popular = {}  # official name → homepage report time and test count (prices come from lab-tests-data.js)
     featured = []
     for h in homepage_cards():
         if h['name'] not in HOME_TESTS:
@@ -73,9 +73,11 @@ def build():
         name, cat_id = HOME_TESTS[h['name']]
         if name and name not in official:
             raise SystemExit(f'{name} is not in lab-tests-data.js')
-        fields = dict(price=h['price'], original=h['original'], discount=h['discount'], reports=h['report'], tests=h['tests'])
+        fields = dict(price=h['price'], original=h['original'], discount=h['discount'], reports=h['report'], tests=h['tests'],
+                      popular=True)
         if name:
-            priced[name] = fields
+            popular[name] = dict(reports=h['report'], tests=h['tests'], popular=True)
+            fields.update({k: official[name].get(k, '') for k in ('price', 'mrp', 'discount')}, original='')
         about = official[name]['about'] if name else ABOUT[h['name']]
         c = by_id[cat_id]
         featured.append(card(dict(fields, name=h['name'], about=about, url=url_of(name) if name else None), card_id='f-' + slugify(h['name']),
@@ -86,7 +88,7 @@ def build():
 
     groups = ''
     for c in cats:
-        cards = [card(dict(t, **priced.get(t['name'], {}), url=url_of(t['name'])), card_id='t-' + slugify(t['name']), group=c['id'],
+        cards = [card(dict(t, **popular.get(t['name'], {}), url=url_of(t['name'])), card_id='t-' + slugify(t['name']), group=c['id'],
                       group_name=c['name'], icon_name=c['icon'], search_extra=' '.join(c['keywords']))
                  for t in c['tests']]
         groups += group_section(c['id'], c['name'], c['icon'], c['keywords'], cards, 'tests')
@@ -99,7 +101,7 @@ def build():
         p, h = PACKAGES[name], home[name]
         pkg_cards.append(card(dict(name=p['short'], about=p['summary'], tests=h['tests'], price=h['price'],
                                    original=h['original'], discount=h['discount'], includes=h['included'],
-                                   url=f'/health-packages/{p["slug"]}/'),
+                                   url=f'/health-packages/{p["slug"]}/', popular=True),
                               card_id='pk-' + p['slug'], group='packages', group_name='Health package', icon_name='package', noun='package'))
 
     url = SITE + '/lab-tests/'

@@ -12,12 +12,12 @@ Also adds every detail page to sitemap.xml. Run from the repo root:
 import json
 import re
 
-from site_parts import (ROOT, SITE, breadcrumb_schema, card, esc, head, icon, load_details, official_facts_html,
+from site_parts import (ROOT, SITE, breadcrumb_schema, card, esc, head, icon, load_details, official_facts_html, price_html,
                         official_sections_html, slugify, tail, whatsapp_link, write_page, PHONE_TEL, PHONE_DISPLAY)
 from build_lab_tests_page import load_categories
 from build_package_pages import PACKAGES, load_catalogue
 
-TODAY = '2026-11-13'
+TODAY = '2026-12-17'
 
 
 def test_url(name):
@@ -44,6 +44,9 @@ def detail_page(kind, item, d, group, more_cards):
                    'Book with home sample collection on call or WhatsApp.')
     schemas = [breadcrumb_schema([('Home', SITE + '/'), (hub[1], SITE + hub[0]), (name, url)])]
     about = f'                <p class="intro-copy">{esc(d["about"])}</p>\n' if d.get('about') else ''
+    # official Tata 1mg price (tools/update_prices.py)
+    price = (f'                <p class="pkg-buy__label">{noun.capitalize()} price</p>\n' + price_html(item, 16) if item.get('price')
+             else f'                <p class="pkg-buy__label">Book this {noun}</p>\n')
     more = ''
     if more_cards:
         more = f'''        <section class="cat-section">
@@ -74,9 +77,8 @@ def detail_page(kind, item, d, group, more_cards):
 {official_sections_html(d, name)}                </div>
             </div>
 
-            <aside class="pkg-buy" aria-label="Booking">
-                <p class="pkg-buy__label">Book this {noun}</p>
-                <a href="{PHONE_TEL}" class="cta-btn cta-btn-call pkg-buy__btn">{icon("phone")}Call {PHONE_DISPLAY}</a>
+            <aside class="pkg-buy" aria-label="{'Price and booking' if item.get('price') else 'Booking'}">
+{price}                <a href="{PHONE_TEL}" class="cta-btn cta-btn-call pkg-buy__btn">{icon("phone")}Call {PHONE_DISPLAY}</a>
                 <a href="{whatsapp_link(name)}" target="_blank" class="cta-btn cta-btn-whatsapp pkg-buy__btn">Book on WhatsApp</a>
             </aside>
         </section>
