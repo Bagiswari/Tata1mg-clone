@@ -192,7 +192,7 @@
         "discount": "50% OFF"
       },
       {
-        "name": "2026 Comprehensive New Year Health Checkup",
+        "name": "2027 Comprehensive New Year Health Checkup",
         "about": "A thorough full body checkup to start the year knowing where your health stands.",
         "tests": 84,
         "reports": "12 hrs",
@@ -1736,22 +1736,6 @@
         "price": "₹2,299",
         "mrp": "₹3,500",
         "discount": "34% OFF"
-      },
-      {
-        "name": "Post COVID Health Checkup",
-        "about": "Checks for lasting effects after recovering from Covid-19.",
-        "tests": 46,
-        "reports": "18 hrs",
-        "includes": [
-          "Lactate Dehydrogenase, Serum",
-          "CRP (C-Reactive Protein), Quantitative",
-          "Creatine Kinase",
-          "TSH (Thyroid Stimulating Hormone) Ultrasensitive",
-          "LFT (Liver Function Test) · 6 tests",
-          "KFT with Electrolytes (Kidney Function Test with Electrolytes) · 8 tests",
-          "Complete Blood Count With NLR · 14 tests",
-          "Covid Antibody IgG (Quantitative)"
-        ]
       },
       {
         "name": "Covid Home Care Extended Package",
@@ -3324,19 +3308,6 @@
         "price": "₹750",
         "mrp": "₹1,750",
         "discount": "57% OFF"
-      },
-      {
-        "name": "MTB/NTM DNA Detection by Real Time PCR, Extra pulmonary (Blood)",
-        "about": "Detects TB bacteria DNA in a blood sample.",
-        "tests": 2,
-        "reports": "3 days",
-        "includes": [
-          "Mycobacterium TB complex",
-          "Nontuberculosis Mycobacterium species (NTM)"
-        ],
-        "price": "₹2,059",
-        "mrp": "₹2,369",
-        "discount": "13% OFF"
       },
       {
         "name": "Haystack Genetic Health Assessment Test",

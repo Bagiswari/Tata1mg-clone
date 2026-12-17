@@ -4012,8 +4012,8 @@
    ],
    "fetched": "2026-11-13"
   },
-  "Hepatitis B Surface Antigen (HBsAg)": {
-   "name": "Hepatitis B Surface Antigen (HBsAg)",
+  "Hepatitis B Surface Antigen (HBsAg) - Qualitative": {
+   "name": "Hepatitis B Surface Antigen (HBsAg) - Qualitative",
    "url": "https://www.1mg.com/labs/test/hepatitis-b-surface-antigen-hbsag-35088",
    "aka": [
     "HBsAg Screening",
@@ -5034,59 +5034,6 @@
     },
     {
      "name": "Blood Urea Nitrogen (BUN)"
-    }
-   ],
-   "fetched": "2026-11-13"
-  },
-  "Stone Analysis, Kidney calculus": {
-   "name": "Stone Analysis, Kidney calculus",
-   "url": "https://www.1mg.com/labs/test/stone-analysis-kidney-calculus-2513",
-   "aka": [
-    "Calculus (Stone) Analysis by automated FTIR (Kidney (Renal) calculus)"
-   ],
-   "for": "For men & women",
-   "reports": "4 days",
-   "contains": "1 test",
-   "about": "The Stone Analysis, Kidney calculus test examines the kidney stones (hard deposits made from minerals and salts) for their structure, composition, and other characteristics. The test helps understand why they formed in the kidneys and what the stone is made of, such as calcium, uric acid, or other materials.",
-   "sample": "Stone",
-   "sampleInfo": [
-    {
-     "title": "Stone"
-    }
-   ],
-   "whyTitle": "Why is this test booked?",
-   "why": [
-    {
-     "title": "When an individual is experiencing symptoms like severe pain, blood in the urine, frequent urination, or painful urination."
-    },
-    {
-     "title": "When someone has previously had kidney stones and is at risk of forming new ones."
-    },
-    {
-     "title": "After a kidney stone has been passed or surgically removed to identify its composition."
-    },
-    {
-     "title": "To determine the exact chemical makeup of the kidney stone (e.g., calcium oxalate, uric acid, struvite)."
-    },
-    {
-     "title": "To tailor treatment plans based on the type of stone, as different types require different treatments."
-    },
-    {
-     "title": "To evaluate how well current treatment methods are working and if adjustments are needed."
-    },
-    {
-     "title": "To help prevent future stone formation by understanding the mineral composition and advising on lifestyle changes or medications."
-    }
-   ],
-   "prepInfo": [
-    {
-     "title": "Clinical history is preferred."
-    }
-   ],
-   "measuresCount": "Contains 1 test",
-   "measures": [
-    {
-     "name": "Stone Analysis, Kidney calculus"
     }
    ],
    "fetched": "2026-11-13"
@@ -7780,55 +7727,6 @@
    "measures": [
     {
      "name": "RPR (Rapid Plasma Reagin) Test"
-    }
-   ],
-   "fetched": "2026-11-13"
-  },
-  "Mantoux Test": {
-   "name": "Mantoux Test",
-   "url": "https://www.1mg.com/labs/test/mantoux-test-1876",
-   "aka": [
-    "Tuberculin Skin Test",
-    "Mx Test"
-   ],
-   "for": "For men & women",
-   "about": "The Mantoux Test, also called the Tuberculin (TB) Skin Test (TST), is used to detect if a person has been exposed to tuberculosis (TB) bacteria. It involves injecting a small amount of purified protein derivative (PPD) tuberculin just beneath the skin on the forearm. The test measures the immune system’s response to this injection by checking for a raised, hard swelling (induration) at the site after 48 to 72 hours.",
-   "sample": "Skin Injection for Tuberculosis",
-   "sampleInfo": [
-    {
-     "title": "Skin Injection for Tuberculosis"
-    }
-   ],
-   "whyTitle": "Why is this test booked?",
-   "why": [
-    {
-     "title": "Detect latent TB in people without symptoms"
-    },
-    {
-     "title": "Help diagnose TB in symptomatic patients along with other tests"
-    },
-    {
-     "title": "Screen high-risk individuals"
-    },
-    {
-     "title": "Support public health measures to reduce TB spread"
-    },
-    {
-     "title": "Monitor those with past TB exposure"
-    }
-   ],
-   "prepInfo": [
-    {
-     "title": "No special preparation is required."
-    },
-    {
-     "title": "Do not scratch, rub, or apply creams to the injection site after the test, as this may affect the results. Keep the area clean and dry."
-    }
-   ],
-   "measuresCount": "Contains 1 test",
-   "measures": [
-    {
-     "name": "Mantoux Test"
     }
    ],
    "fetched": "2026-11-13"
@@ -11526,8 +11424,8 @@
    ],
    "fetched": "2026-11-13"
   },
-  "2026 Comprehensive New Year Health Checkup": {
-   "name": "2026 Comprehensive New Year Health Checkup",
+  "2027 Comprehensive New Year Health Checkup": {
+   "name": "2027 Comprehensive New Year Health Checkup",
    "url": "https://www.1mg.com/labs/test/2026-comprehensive-new-year-health-checkup-39147",
    "aka": [
     "Full body health screening",
@@ -11536,7 +11434,7 @@
    "for": "For men & women",
    "reports": "12 hours",
    "contains": "84 tests",
-   "about": "The 2026 Comprehensive New Year Health Checkup offers a detailed and thorough assessment of overall health, providing a clear understanding at the start of the year. This package includes a wide variety of tests to identify potential health issues, monitor organ function, and detect early signs of disease, enabling proactive steps toward better health.",
+   "about": "The 2027 Comprehensive New Year Health Checkup offers a detailed and thorough assessment of overall health, providing a clear understanding at the start of the year. This package includes a wide variety of tests to identify potential health issues, monitor organ function, and detect early signs of disease, enabling proactive steps toward better health.",
    "sample": "Blood & Urine",
    "sampleInfo": [
     {
@@ -20160,109 +20058,6 @@
    ],
    "fetched": "2026-11-13"
   },
-  "Post COVID Health Checkup": {
-   "name": "Post COVID Health Checkup",
-   "url": "https://www.1mg.com/labs/test/post-covid-health-checkup-34932",
-   "aka": [
-    "Covid-19 Recovery Health Checkup"
-   ],
-   "for": "For men & women",
-   "reports": "18 hours",
-   "contains": "46 tests",
-   "about": "The Post COVID Health Checkup is tailored for individuals who have recovered from coronavirus infection (COVID-19), offering a thorough evaluation of their overall health and identifying any aftereffects of COVID-19. This comprehensive package includes an array of blood tests that evaluate key parameters such as immune function, organ health, and metabolic balance, providing crucial insights into managing health after COVID-19 recovery.",
-   "sample": "Blood",
-   "sampleInfo": [
-    {
-     "title": "Blood",
-     "text": "Our phlebotomist will draw a blood sample, typically from a vein in your inner elbow."
-    }
-   ],
-   "whyTitle": "Why is this package booked?",
-   "why": [
-    {
-     "title": "To monitor the recovery progress in individuals after COVID-19 infection is resolved."
-    },
-    {
-     "title": "To detect potential long-term/late effects of COVID-19, such as inflammation, muscle damage, and organ malfunction."
-    },
-    {
-     "title": "To assess the immunity and presence of COVID-19 antibodies in the blood."
-    },
-    {
-     "title": "To evaluate the overall health of vital organs such as the liver, kidney, and thyroid, which may have been affected by COVID-19."
-    },
-    {
-     "title": "To guide post-recovery treatment, lifestyle changes in order to ensure full recovery and prevent complications late in life."
-    }
-   ],
-   "prepInfo": [
-    {
-     "title": "Do not stop taking your thyroid medications on the day of the test unless otherwise advised by the doctor."
-    }
-   ],
-   "measuresCount": "Package contains 46 tests",
-   "measures": [
-    {
-     "name": "Lactate Dehydrogenase, Serum"
-    },
-    {
-     "name": "CRP (C-Reactive Protein), Quantitative"
-    },
-    {
-     "name": "Creatine Kinase"
-    },
-    {
-     "name": "TSH (Thyroid Stimulating Hormone) Ultrasensitive"
-    },
-    {
-     "name": "LFT (Liver Function Test) (11)",
-     "items": [
-      "Gamma Glutamyl Transferase",
-      "SGPT (Alanine Transaminase)",
-      "Alkaline Phosphatase (ALP)",
-      "SGOT (Aspartate Aminotransferase)",
-      "Protein Total, Serum (4)",
-      "Bilirubin (Total, Direct and Indirect) (3)"
-     ]
-    },
-    {
-     "name": "KFT with Electrolytes (Kidney Function Test with Electrolytes) (8)",
-     "items": [
-      "Serum Creatinine",
-      "Uric Acid, Serum",
-      "Blood Urea Nitrogen",
-      "BUN/Creatinine Ratio",
-      "Blood Urea",
-      "Sodium",
-      "Chloride",
-      "Potassium"
-     ]
-    },
-    {
-     "name": "Complete Blood Count With NLR (22)",
-     "items": [
-      "Differential Leukocyte Count (5)",
-      "Red Blood Cell Count",
-      "Hb (Hemoglobin)",
-      "Platelet Count",
-      "Total Leukocyte Count",
-      "Hematocrit",
-      "Mean Corpuscular Volume",
-      "Mean Corpuscular Hemoglobin",
-      "Mean Corpuscular Hemoglobin Concentration",
-      "Absolute Leucocyte Count (5)",
-      "Mean Platelet Volume",
-      "PDW",
-      "Neutrophil Lymphocyte Ratio",
-      "RDW CV"
-     ]
-    },
-    {
-     "name": "Covid Antibody IgG (Quantitative)"
-    }
-   ],
-   "fetched": "2026-11-13"
-  },
   "Covid Home Care Extended Package": {
    "name": "Covid Home Care Extended Package",
    "url": "https://www.1mg.com/labs/test/covid-home-care-extended-package-34923",
@@ -26200,39 +25995,6 @@
       "Chloride",
       "Potassium"
      ]
-    }
-   ],
-   "fetched": "2026-11-13"
-  },
-  "MTB/NTM DNA Detection by Real Time PCR, Extra pulmonary (Blood)": {
-   "name": "MTB/NTM DNA Detection by Real Time PCR, Extra pulmonary (Blood)",
-   "url": "https://www.1mg.com/labs/test/mtb-ntm-dna-detection-by-real-time-pcr-extra-pulmonary-blood-45146",
-   "for": "For men & women",
-   "reports": "3 days",
-   "contains": "2 tests",
-   "about": "The MTB/NTM DNA Detection by Real Time PCR, Extra pulmonary (Blood) test is a molecular diagnostic test that detects the DNA of Mycobacterium tuberculosis (MTB) complex and non-tuberculous mycobacteria (NTM) in blood samples. It is primarily used to support the diagnosis of disseminated or extra-pulmonary mycobacterial infections, particularly when bloodstream involvement is suspected or in individuals with weakened immune systems. The test also helps differentiate MTB from NTM, which is clinically important because their treatment and management approaches differ. By directly detecting mycobacterial DNA using real-time PCR, the test can provide rapid and specific results compared with conventional culture-based methods. Results should be interpreted alongside clinical findings, imaging studies, and other relevant laboratory investigations, as detection of mycobacterial DNA alone may not confirm active disease in every case. The MTB/NTM DNA Detection by Real Time PCR, Extra pulmonary (Blood) test supports early identification of mycobacterial infections and can help guide timely and appropriate clinical management.",
-   "sample": "Sputum & Blood",
-   "sampleInfo": [
-    {
-     "title": "Blood",
-     "text": "Our phlebotomist will draw a blood sample, typically from a vein in your inner elbow."
-    },
-    {
-     "title": "Sputum"
-    }
-   ],
-   "prepInfo": [
-    {
-     "title": "Specimen Type, Site, Clinical History Required and Clinician number for notification."
-    }
-   ],
-   "measuresCount": "Package contains 2 tests",
-   "measures": [
-    {
-     "name": "Mycobacterium TB complex"
-    },
-    {
-     "name": "Nontuberculosis Mycobacterium species (NTM)"
     }
    ],
    "fetched": "2026-11-13"

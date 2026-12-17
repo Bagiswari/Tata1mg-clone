@@ -19,6 +19,13 @@ from build_package_pages import PACKAGES, load_catalogue
 
 TODAY = '2026-12-17'
 
+# Old addresses of renamed tests/packages → their new page. Each old address keeps a small
+# page that sends visitors (and search engines) to the new one. Not listed in sitemap.xml.
+REDIRECTS = {
+    '/health-packages/2026-comprehensive-new-year-health-checkup/': '/health-packages/2027-comprehensive-new-year-health-checkup/',
+    '/lab-tests/hepatitis-b-surface-antigen-hbsag/': '/lab-tests/hepatitis-b-surface-antigen-hbsag-qualitative/',
+}
+
 
 def test_url(name):
     return f'/lab-tests/{slugify(name)}/'
@@ -86,6 +93,25 @@ def detail_page(kind, item, d, group, more_cards):
 ''' + tail()
 
 
+def redirect_page(new):
+    url = SITE + new
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page moved | Tata 1mg Labs</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{url}">
+    <meta http-equiv="refresh" content="0; url={new}">
+    <script>location.replace('{new}' + location.search + location.hash);</script>
+</head>
+<body>
+    <p>This page has moved to <a href="{new}">{url}</a>.</p>
+</body>
+</html>
+'''
+
+
 def update_sitemap(paths):
     sm = ROOT / 'sitemap.xml'
     text = sm.read_text(encoding='utf-8')
@@ -129,6 +155,12 @@ def build():
             path, page = detail_page('package', p, details['packages'][p['name']], g, cards)
             write_page(path.strip('/') + '/index.html', page)
             paths.append(path)
+
+    for old, new in REDIRECTS.items():
+        if (ROOT / new.strip('/') / 'index.html').exists():
+            write_page(old.strip('/') + '/index.html', redirect_page(new))
+        else:
+            raise SystemExit(f'Redirect target missing: {new}')
 
     update_sitemap(paths)
 

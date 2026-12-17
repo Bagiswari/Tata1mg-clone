@@ -653,7 +653,7 @@ window.LAB_TEST_CATEGORIES = [
                 "discount": "30% OFF"
             },
             {
-                "name": "Hepatitis B Surface Antigen (HBsAg)",
+                "name": "Hepatitis B Surface Antigen (HBsAg) - Qualitative",
                 "about": "Detects an active hepatitis B infection.",
                 "tests": 1,
                 "reports": "18 hrs",
@@ -813,13 +813,6 @@ window.LAB_TEST_CATEGORIES = [
                 "tests": 23,
                 "reports": "12 hrs",
                 "price": "₹769"
-            },
-            {
-                "name": "Stone Analysis, Kidney calculus",
-                "about": "Finds what a passed kidney stone is made of, to help prevent new ones.",
-                "tests": 1,
-                "reports": "4 days",
-                "price": "₹1,079"
             }
         ]
     },
@@ -1227,11 +1220,6 @@ window.LAB_TEST_CATEGORIES = [
                 "price": "₹149",
                 "mrp": "₹159",
                 "discount": "6% OFF"
-            },
-            {
-                "name": "Mantoux Test",
-                "about": "A skin test to check for exposure to tuberculosis (TB).",
-                "price": "₹138 onwards"
             },
             {
                 "name": "Culture Aerobic Blood (Automated), Adult",

@@ -92,9 +92,9 @@ PACKAGES = {
         'prep': FASTING + ['Morning collection (before 10 am) is preferred, as cortisol levels change through the day.'],
         'report': EXTENDED_REPORT,
     },
-    'Fever Package Advanced (includes Dengue, Malaria & Typhoid Tests)': {
+    'Fever Checkup - Dengue, Malaria & Typhoid': {
         'slug': 'fever-package-advanced',
-        'short': 'Fever Package Advanced',
+        'short': 'Fever Checkup - Dengue, Malaria & Typhoid',
         'summary': 'Checks the common causes of fever in one sample: Dengue NS1 antigen, malaria antigen, typhoid (Typhidot & Widal), CBC, CRP, ESR and liver enzymes.',
         'for': 'Anyone with a fever lasting more than a couple of days, especially during the monsoon, when a doctor wants to rule out dengue, malaria or typhoid.',
         'prep': [
@@ -110,13 +110,13 @@ PACKAGES = {
 # Shown under "Annual Health Checkup Packages" on /health-packages/
 ANNUAL = ['Tax Saver Essential Health Checkup', 'Tax Saver Advanced Health Checkup',
           'Tax Saver Advanced Plus Health Checkup for Women', 'Tax Saver Advanced Plus Health Checkup for Men',
-          '2026 Comprehensive New Year Health Checkup']
+          '2027 Comprehensive New Year Health Checkup']
 
 HUB_FAQ = [
     ('Which Tata 1mg blood test package should I choose?',
      'For a first or yearly checkup, the Good Health Gold Package covers the essentials. If you also want vitamin and iron levels, choose Aayushya Health Checkup 3 Plus or the Advanced Preventive Health Checkup. For a full body checkup with heart and inflammation markers, choose the Comprehensive Gold, Platinum or Diamond package. Our health advisors can help you decide when you call.'),
     ('Do I need to fast before a full body checkup?',
-     'Yes. Every health checkup package includes fasting tests such as blood sugar or insulin resistance, so fast for 10–12 hours before sample collection. Plain water is allowed. The Fever Package Advanced does not need fasting.'),
+     'Yes. Every health checkup package includes fasting tests such as blood sugar or insulin resistance, so fast for 10–12 hours before sample collection. Plain water is allowed. The Fever Checkup - Dengue, Malaria & Typhoid does not need fasting.'),
     ('Is home sample collection included in the package price?',
      'Yes. Home sample collection is included at no extra charge. You only pay the package price.'),
     ('How soon will I get my health package report?',
