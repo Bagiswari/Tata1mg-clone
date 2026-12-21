@@ -74,10 +74,97 @@ function normalizeText(s) {
     return (s || '').toLowerCase().replace(/x-ray/g, 'x ray').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-// Searching "call" / "phone" starts the call straight away.
-function callUs() {
-    window.location.href = SITE.phoneTel;
+// ── Desktop phone links ──────────────────────────────────────────────
+// A tel: link does nothing on most computers, so on desktop a phone link copies
+// the number and shows it in a short message. Phones and tablets still dial.
+var desktopPointer = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+
+function showToast(text) {
+    var old = document.querySelector('.copy-toast');
+    if (old) old.remove();
+    var toast = document.createElement('div');
+    toast.className = 'copy-toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = text;
+    document.body.appendChild(toast);
+    setTimeout(function() { toast.remove(); }, 4000);
 }
+
+function copyNumber() {
+    var number = SITE.phoneDisplay;
+    var done = function() { showToast('Number copied: ' + number + '. Call or WhatsApp us, available 24/7.'); };
+    var fallback = function() {
+        var box = document.createElement('textarea');
+        box.value = number;
+        box.style.position = 'fixed';
+        box.style.opacity = '0';
+        document.body.appendChild(box);
+        box.select();
+        try { document.execCommand('copy'); done(); }
+        catch (err) { showToast('Call us on ' + number + ', available 24/7.'); }
+        box.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(number).then(done, fallback);
+    else fallback();
+    track('copy_number', { page_path: location.pathname });
+}
+
+document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href^="tel:"]');
+    if (!link || !desktopPointer.matches) return;
+    e.preventDefault();
+    copyNumber();
+});
+
+// Searching "call" / "phone" starts the call straight away (copies the number on desktop).
+function callUs() {
+    if (desktopPointer.matches) copyNumber();
+    else window.location.href = SITE.phoneTel;
+}
+
+// ── GA4 event tracking (code from the SEO team) ──────────────────────
+// The GA4 tag itself is in the <head> of every page.
+function track(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params);
+}
+
+(function() {
+    function pos(el) {
+        if (el.closest('header')) return 'header';
+        if (el.closest('footer')) return 'footer';
+        if (el.closest('.floating-contact')) return 'floating';
+        if (el.closest('.quick-actions')) return 'quick_actions';
+        if (el.closest('.popular-tests')) return 'package_card';
+        return 'content';
+    }
+    document.addEventListener('click', function(e) {
+        // Homepage and city page "Book on WhatsApp" buttons open WhatsApp from a script, not a link.
+        var bookBtn = e.target.closest('.book-btn');
+        if (bookBtn) {
+            track('whatsapp_click', { page_path: location.pathname, button_position: pos(bookBtn) });
+            return;
+        }
+        var a = e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        var p = { page_path: location.pathname, button_position: pos(a) };
+        if (h.indexOf('tel:') === 0) track('call_click', p);
+        else if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) track('whatsapp_click', p);
+    });
+    document.addEventListener('submit', function(e) {
+        var f = e.target;
+        // Search boxes are forms too; they are not call-back requests.
+        if (f.getAttribute('role') === 'search') return;
+        if (f.id === 'popupForm' || f.closest('main')) {
+            track('callback_submit', { page_path: location.pathname, form_id: f.id || 'contact_form' });
+        }
+    }, true);
+    var path = location.pathname;
+    if (path.indexOf('/health-packages/') === 0 && path.split('/').filter(Boolean).length > 1)
+        track('package_view', { package_slug: path.split('/').filter(Boolean)[1] });
+    if (path.indexOf('/diagnostic-centre-in-') === 0)
+        track('city_page_view', { city: path.replace('/diagnostic-centre-in-', '').replace(/\//g, '') });
+})();
 
 // ── "No results" message for the search (the only popup besides the lead form) ──
 var noResultsModal = null;

@@ -1878,6 +1878,25 @@ display: block;
 .cat-btn--book:hover { background: #e85d50; }
 .cat-btn--wa { border: 1px solid #25D366; color: #128c4a; }
 .cat-btn--wa:hover { background: #e9f9ef; }
+.cat-card__actions .cat-btn { padding: 10px 12px; text-align: center; white-space: nowrap; }
+.cat-btn--call { border: 1px solid #ff6f61; color: #ff6f61; }
+.cat-btn--call:hover { background: #fff1ef; }
+
+/* Desktop: a phone link copies the number and shows this message */
+.copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 3000;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
 
 .cat-empty {
     margin-top: 20px;
@@ -2076,6 +2095,7 @@ display: block;
 .cat-meta .ic { width: 16px; height: 16px; }
 .cat-btn { gap: 6px; }
 .cat-btn--book .ic { width: 16px; height: 16px; color: white; }
+.cat-btn--call .ic { width: 16px; height: 16px; color: #ff6f61; }
 .cat-chips .lab-chip { display: inline-flex; align-items: center; gap: 6px; }
 .cat-suggest__icon .ic { width: 22px; height: 22px; }
 .cat-suggest__chip { display: inline-flex; align-items: center; gap: 6px; }

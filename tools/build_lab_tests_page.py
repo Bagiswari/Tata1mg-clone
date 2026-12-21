@@ -37,7 +37,7 @@ ABOUT = {
 
 FAQ = [
     ('How do I book a Tata 1mg lab test at home?',
-     'Tap Book Now to call us on +91-9650461818, or message us on WhatsApp with the test name. Pick a time slot and a trained phlebotomist will collect your sample at home.'),
+     'Tap Book on WhatsApp to message us with the test name filled in, or call us on +91-9650461818. Pick a time slot and a trained phlebotomist will collect your sample at home.'),
     ('Is there a charge for home sample collection?',
      'No. Home sample collection is included at no extra charge. You only pay for the test.'),
     ('How soon will I get my report?',

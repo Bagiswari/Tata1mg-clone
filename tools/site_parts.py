@@ -86,6 +86,7 @@ def head(title, description, url, schemas):
         function gtag(){{dataLayer.push(arguments);}}
         gtag('js', new Date());
         gtag('config', 'AW-17905897099');
+        gtag('config', 'G-472LWJVWXK');
     </script>
 {blocks}</head>
 
@@ -210,8 +211,8 @@ def card(item, *, card_id, group, group_name, icon_name, noun='test', search_ext
     if item.get('url'):
         out += f'                        <a href="{item["url"]}" class="cat-card__details">View details &rarr;</a>\n'
     out += f'''                        <div class="cat-card__actions">
-                            <a href="{PHONE_TEL}" class="cat-btn cat-btn--book" aria-label="Call {PHONE_DISPLAY} to book {esc(name)}">{icon("phone")}Book Now</a>
-                            <a href="{whatsapp_link(name)}" target="_blank" class="cat-btn cat-btn--wa" aria-label="Book {esc(name)} on WhatsApp">WhatsApp</a>
+                            <a href="{whatsapp_link(name)}" target="_blank" class="cat-btn cat-btn--book" aria-label="Book {esc(name)} on WhatsApp">Book on WhatsApp</a>
+                            <a href="{PHONE_TEL}" class="cat-btn cat-btn--call" aria-label="Call {PHONE_DISPLAY} to book {esc(name)}">{icon("phone")}Call</a>
                         </div>
                     </div>
                 </article>
