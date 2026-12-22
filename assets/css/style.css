@@ -2464,7 +2464,29 @@ a.cat-suggest__row { text-decoration: none; }
 /* Footer partner disclosure */
 .footer-disclosure { margin-top: 8px; font-size: 12px; color: #95a5a6; }
 
-/* About: partnership panel */
+/* About: who runs this business + partnership panels */
+.about-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+    max-width: 1100px;
+    align-items: start;
+}
+.about-panels .partner-panel { margin-top: 0; max-width: none; }
+.owner-panel {
+    padding: 16px 20px;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+}
+.owner-panel h2 { margin: 0 0 8px; font-size: 17px; color: #222; }
+.owner-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 14px; line-height: 1.5; }
+.owner-panel a { color: #c2410c; text-decoration: underline; overflow-wrap: anywhere; }
+.owner-panel a[href^="tel:"] { white-space: nowrap; }
+@media (max-width: 768px) {
+    .about-panels { grid-template-columns: 1fr; }
+}
 .partner-panel {
     margin-top: 22px;
     max-width: 560px;
