@@ -2673,27 +2673,25 @@ a.cat-suggest__row { text-decoration: none; }
     .reveal { opacity: 1; transform: none; }
 }
 
-/* ── About / Contact: two-column hero with one photo ── */
-.hero--split .hero-content { flex: 1 1 auto; max-width: none; }
-.hero-photo { display: none; }
+/* ── About / Contact: centred hero; photo sits in the panel grid ── */
+.hero--split .hero-content { flex: 1 1 auto; width: 100%; max-width: 1200px; margin: 0 auto; }
+.panel-photo { display: none; }
 @media (min-width: 1100px) {
-    .hero-photo {
+    .about-panels, .contact-panels { max-width: none; align-items: stretch; }
+    .panel-photo {
         display: block;
-        flex: 0 0 auto;
-        width: 340px;
-        margin: 40px 50px 40px 20px;
-        align-self: center;
+        position: relative;
+        margin: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        min-height: 320px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     }
-    .hero-photo img {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 5;
-        object-fit: cover;
-        border-radius: 16px;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-    }
-}
-@media (min-width: 1400px) {
-    .hero-photo { width: 400px; margin-right: 50px; }
+    .panel-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .contact-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr); }
+    .about-panels { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+    .about-panels .owner-panel { grid-column: 1; grid-row: 1; }
+    .about-panels .partner-panel { grid-column: 1; grid-row: 2; }
+    .about-panels .panel-photo { grid-column: 2; grid-row: 1 / span 2; }
+    .about-panels .panel-photo img { object-position: center 15%; }
 }
