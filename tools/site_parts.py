@@ -81,6 +81,8 @@ def head(title, description, url, schemas):
     <link rel="stylesheet" href="/assets/css/style.css">
     <!-- Google tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17905897099"></script>
+    <!-- Google tag (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-472LWJVWXK"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){{dataLayer.push(arguments);}}
