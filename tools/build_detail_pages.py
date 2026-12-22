@@ -88,7 +88,8 @@ def detail_page(kind, item, d, group, more_cards):
             <aside class="pkg-buy" aria-label="{'Price and booking' if item.get('price') else 'Booking'}">
 {price}                <a href="{whatsapp_link(name)}" target="_blank" class="cta-btn cta-btn-whatsapp pkg-buy__btn">Book on WhatsApp</a>
                 <a href="{PHONE_TEL}" class="cta-btn cta-btn-call pkg-buy__btn">{icon("phone")}Call {PHONE_DISPLAY}</a>
-                <a href="#callback" class="cta-btn pkg-buy__btn pkg-buy__callback" data-callback>Request a call back</a>
+                <a href="#callback" class="cta-btn pkg-buy__btn pkg-buy__callback" data-callback>Request a call back (we call in 5 min)</a>
+                <p class="pkg-buy__rating"><a href="https://share.google/076CAeKMCVZpCQJvI" target="_blank" rel="noopener"><span aria-hidden="true">&#9733;</span> Rated 5.0 on Google (46 reviews)</a></p>
             </aside>
         </section>
 {more}    </main>

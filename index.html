@@ -182,7 +182,7 @@
             <div class="popup-content">
                 <h2>How can we help?</h2>
                 <h3>Get assistance in booking a lab test!</h3>
-                <p>Our health advisors will connect to understand your needs.</p>
+                <p>Our health advisors will call you back within 5 minutes.</p>
                 <form class="popup-form" id="popupForm">
                     <input type="text" class="popup-input" id="popupName" placeholder="Name" required>
                     <input type="tel" class="popup-input" id="popupPhone" placeholder="Phone No.*" required pattern="[0-9]{10}">
@@ -232,8 +232,13 @@
                 <button onclick="searchTests()">Search</button>
             </div>
         </div>
-        <div class="hero-image">
-            <img src="/tata-banner.png" alt="Lab Testing Banner">
+        <div class="hero-image hero-3d">
+            <div class="hero-3d__stage" data-tilt>
+                <img class="hero-3d__banner" src="/tata-banner.png" alt="Tata 1mg Labs: India's Trusted Diagnostics Lab">
+            </div>
+            <figure class="hero-3d__photo hero-3d__photo--a" data-tilt><img src="/assets/img/gallery/blood-sample-collection.webp" alt="Tata 1mg phlebotomist collecting a blood sample" width="765" height="1020"></figure>
+            <figure class="hero-3d__photo hero-3d__photo--b" data-tilt><img src="/assets/img/gallery/home-visit-phlebotomist.webp" alt="Phlebotomist at a home sample collection visit" width="765" height="1020"></figure>
+            <a class="hero-3d__badge" href="https://share.google/076CAeKMCVZpCQJvI" target="_blank" rel="noopener"><span class="hero-3d__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google &middot; 46 reviews</a>
         </div>
     </section>
 
@@ -242,7 +247,7 @@
         <li><strong>Authorised Tata 1mg</strong><span>sample collection partner</span></li>
         <li><strong>NABL / CAP / ISO partner labs</strong><span>certified partner laboratories</span></li>
         <li><strong>Free home collection</strong><span>Delhi NCR, Mumbai, Bangalore +</span></li>
-        <li><strong>Reports on email &amp; WhatsApp</strong><span>shared digitally</span></li>
+        <li><strong>Reports on email &amp; WhatsApp</strong><span><a href="https://share.google/076CAeKMCVZpCQJvI" target="_blank" rel="noopener">Rated 5.0 on Google (46 reviews)</a></span></li>
     </ul>
 
     <!-- Quick Actions -->
@@ -267,7 +272,7 @@
             </div>
             <div class="action-content">
                 <h3>Request a Call Back</h3>
-                <p>We'll call you back</p>
+                <p>We call you in 5 min</p>
             </div>
         </a>
 
@@ -775,6 +780,36 @@
                 <p>Your sample is tested at a certified lab and reports reach you on email and WhatsApp.</p>
             </li>
         </ol>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" aria-labelledby="galleryTitle">
+        <h2 class="section-title" id="galleryTitle">Our Gallery</h2>
+        <p class="section-lead">Real moments from our home sample collections.</p>
+        <div class="gallery__viewport">
+            <ul class="gallery__track">
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/blood-sample-collection.webp"><img src="/assets/img/gallery/blood-sample-collection.webp" alt="Tata 1mg phlebotomist collecting a blood sample" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/home-visit-phlebotomist.webp"><img src="/assets/img/gallery/home-visit-phlebotomist.webp" alt="Phlebotomist at a home sample collection visit" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/elderly-home-collection.webp"><img src="/assets/img/gallery/elderly-home-collection.webp" alt="Blood sample collected from an elderly patient at home" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/home-collection-kit.webp"><img src="/assets/img/gallery/home-collection-kit.webp" alt="Tata 1mg Labs sample collection kit at a home visit" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/report-envelope-handover.webp"><img src="/assets/img/gallery/report-envelope-handover.webp" alt="Tata 1mg Labs report envelope being handed over" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/phlebotomist-on-the-way.webp"><img src="/assets/img/gallery/phlebotomist-on-the-way.webp" alt="Phlebotomist on the way with the Tata 1mg Labs kit bag" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/sample-tubes.webp"><img src="/assets/img/gallery/sample-tubes.webp" alt="Blood sample collection tubes ready for use" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/sample-collection-supplies.webp"><img src="/assets/img/gallery/sample-collection-supplies.webp" alt="Sample collection tubes, labels and supplies" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/collection-desk-kit.webp"><img src="/assets/img/gallery/collection-desk-kit.webp" alt="Sample collection desk with tubes and supplies" loading="lazy" width="765" height="1020"></button></li>
+                <li><button type="button" class="gallery__item" data-full="/assets/img/gallery/collection-desk.webp"><img src="/assets/img/gallery/collection-desk.webp" alt="Sample collection desk" loading="lazy" width="765" height="1020"></button></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/blood-sample-collection.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/home-visit-phlebotomist.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/elderly-home-collection.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/home-collection-kit.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/report-envelope-handover.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/phlebotomist-on-the-way.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/sample-tubes.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/sample-collection-supplies.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/collection-desk-kit.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+                <li aria-hidden="true"><span class="gallery__item"><img src="/assets/img/gallery/collection-desk.webp" alt="" loading="lazy" width="765" height="1020"></span></li>
+            </ul>
+        </div>
     </section>
 
     <!-- FAQ -->

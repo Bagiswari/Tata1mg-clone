@@ -262,7 +262,8 @@ def package_page(p, cards):
 {mrp}{off}                </div>
 {save}                <a href="{whatsapp_link(p["name"])}" target="_blank" class="cta-btn cta-btn-whatsapp pkg-buy__btn">Book on WhatsApp</a>
                 <a href="tel:+919650461818" class="cta-btn cta-btn-call pkg-buy__btn">{icon("phone")}Call +91-9650461818</a>
-                <a href="#callback" class="cta-btn pkg-buy__btn pkg-buy__callback" data-callback>Request a call back</a>
+                <a href="#callback" class="cta-btn pkg-buy__btn pkg-buy__callback" data-callback>Request a call back (we call in 5 min)</a>
+                <p class="pkg-buy__rating"><a href="https://share.google/076CAeKMCVZpCQJvI" target="_blank" rel="noopener"><span aria-hidden="true">&#9733;</span> Rated 5.0 on Google (46 reviews)</a></p>
                 <ul class="pkg-buy__points">
                     <li>Home sample collection included</li>
                     <li>NABL, CAP &amp; ISO certified partner labs</li>

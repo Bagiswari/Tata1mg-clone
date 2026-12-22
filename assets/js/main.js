@@ -861,7 +861,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     '<div class="popup-content">' +
                         '<h2>How can we help?</h2>' +
                         '<h3>Get assistance in booking a lab test!</h3>' +
-                        '<p>Our health advisors will connect to understand your needs.</p>' +
+                        '<p>Our health advisors will call you back within 5 minutes.</p>' +
                         '<form class="popup-form" id="popupForm">' +
                             '<input type="text" class="popup-input" id="popupName" placeholder="Name" required>' +
                             '<input type="tel" class="popup-input" id="popupPhone" placeholder="Phone No.*" required pattern="[0-9]{10}">' +
@@ -1027,4 +1027,104 @@ document.addEventListener('DOMContentLoaded', function() {
     initCatalogue();
     initHeroSearch();
     initMobileMenu();
+    initDepth();
+    initGallery();
 });
+
+// ── Depth: 3D tilt on hover and fade-up on scroll (off for reduced motion) ──
+function initDepth() {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
+    // Pointer tilt, desktop only.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('[data-tilt], .action-card, .feature-item').forEach(function(el) {
+            var max = el.classList.contains('hero-3d__stage') ? 5 : 8;
+            var frame = 0;
+            el.classList.add('tilt');
+            el.addEventListener('pointermove', function(e) {
+                var r = el.getBoundingClientRect();
+                var x = (e.clientX - r.left) / r.width - 0.5;
+                var y = (e.clientY - r.top) / r.height - 0.5;
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(function() {
+                    el.style.setProperty('--tilt-x', (-y * max).toFixed(2) + 'deg');
+                    el.style.setProperty('--tilt-y', (x * max).toFixed(2) + 'deg');
+                    el.style.setProperty('--glare-x', ((x + 0.5) * 100).toFixed(1) + '%');
+                    el.style.setProperty('--glare-y', ((y + 0.5) * 100).toFixed(1) + '%');
+                });
+            });
+            el.addEventListener('pointerleave', function() {
+                cancelAnimationFrame(frame);
+                el.style.setProperty('--tilt-x', '0deg');
+                el.style.setProperty('--tilt-y', '0deg');
+            });
+        });
+    }
+
+    // Fade-up for sections below the first screen.
+    if (!('IntersectionObserver' in window)) return;
+    var targets = document.querySelectorAll('.feature-item, .cat-step, .gallery, .about-photos figure, .faq-section, .trust-strip__stats li');
+    var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function(el, i) {
+        if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave as is
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', (i % 4) * 80 + 'ms');
+        io.observe(el);
+    });
+}
+
+// ── Gallery: floating strip; tap a photo to see it large ──
+function initGallery() {
+    var items = document.querySelectorAll('.gallery__item[data-full]');
+    if (!items.length) return;
+    var box = document.createElement('div');
+    box.className = 'gallery-lightbox hidden';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Photo');
+    box.innerHTML = '<button type="button" class="gallery-lightbox__close" aria-label="Close">✕</button>' +
+        '<button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" aria-label="Previous photo">‹</button>' +
+        '<figure><img alt=""><figcaption></figcaption></figure>' +
+        '<button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" aria-label="Next photo">›</button>';
+    document.body.appendChild(box);
+    var img = box.querySelector('img');
+    var cap = box.querySelector('figcaption');
+    var list = [].slice.call(items);
+    var current = 0;
+    var returnFocus = null;
+    function show(i) {
+        current = (i + list.length) % list.length;
+        var source = list[current].querySelector('img');
+        img.src = list[current].getAttribute('data-full');
+        img.alt = source.alt;
+        cap.textContent = source.alt;
+    }
+    function open(i) {
+        returnFocus = document.activeElement;
+        show(i);
+        box.classList.remove('hidden');
+        box.querySelector('.gallery-lightbox__close').focus();
+    }
+    function close() {
+        box.classList.add('hidden');
+        if (returnFocus) returnFocus.focus();
+    }
+    list.forEach(function(btn, i) { btn.addEventListener('click', function() { open(i); }); });
+    box.querySelector('.gallery-lightbox__close').addEventListener('click', close);
+    box.querySelector('.gallery-lightbox__nav--prev').addEventListener('click', function(e) { e.stopPropagation(); show(current - 1); });
+    box.querySelector('.gallery-lightbox__nav--next').addEventListener('click', function(e) { e.stopPropagation(); show(current + 1); });
+    box.addEventListener('click', function(e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function(e) {
+        if (box.classList.contains('hidden')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+    });
+}
