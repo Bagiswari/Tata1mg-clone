@@ -1039,7 +1039,7 @@ function initDepth() {
     // Pointer tilt, desktop only.
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         document.querySelectorAll('[data-tilt], .action-card, .feature-item').forEach(function(el) {
-            var max = el.classList.contains('hero-3d__stage') ? 5 : 8;
+            var max = 8;
             var frame = 0;
             el.classList.add('tilt');
             el.addEventListener('pointermove', function(e) {
