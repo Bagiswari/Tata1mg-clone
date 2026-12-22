@@ -2360,9 +2360,8 @@ a.cat-suggest__row { text-decoration: none; }
         bottom: 0;
         z-index: 9998;
         display: flex;
-        background: white;
-        border-top: 1px solid #eee;
-        box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+        background: #1f2933;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
         padding-bottom: env(safe-area-inset-bottom);
     }
     .mobile-bar__btn {
@@ -2373,17 +2372,110 @@ a.cat-suggest__row { text-decoration: none; }
         gap: 6px;
         min-height: 52px;
         border: 0;
-        background: none;
+        background: #1f2933;
         font: inherit;
-        font-size: 14px;
-        font-weight: 600;
-        color: #ff6f61;
+        font-size: 15px;
+        font-weight: 700;
+        color: white;
         text-decoration: none;
         cursor: pointer;
     }
-    .mobile-bar__btn + .mobile-bar__btn { border-left: 1px solid #eee; }
     .mobile-bar__btn svg { width: 18px; height: 18px; fill: currentColor; }
-    .mobile-bar__btn--wa { color: #128c4a; }
+    .mobile-bar__btn--wa { background: #25a24a; }
     body.has-mobile-bar { padding-bottom: 56px; }
     body.has-mobile-bar .floating-contact { display: none; }
 }
+
+/* Top bar above the header (tools/partials/header.html) */
+.top-bar { background: #1f2933; color: white; font-size: 13px; }
+.top-bar__inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 7px 50px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 20px;
+}
+.top-bar p { margin: 0; }
+.top-bar__partner { font-weight: 600; }
+.top-bar__contact { display: flex; gap: 10px; }
+.top-bar__contact a { color: white; text-decoration: none; font-weight: 600; }
+.top-bar__contact a:hover { text-decoration: underline; }
+.top-bar__contact span { color: #8a97a6; }
+@media (max-width: 768px) {
+    .top-bar__inner { padding: 6px 16px; justify-content: center; text-align: center; }
+    .top-bar__contact, .top-bar__extra { display: none; }
+    .top-bar { font-size: 12px; }
+}
+
+/* Homepage: trust strip under the hero */
+.hero-trust {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0 50px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+.hero-trust li { padding: 12px 16px; font-size: 13px; line-height: 1.35; color: #666; }
+.hero-trust li + li { border-left: 1px solid #eee; }
+.hero-trust strong { display: block; font-size: 14px; color: #222; }
+.hero-trust strong::before { content: "\2713  "; color: #2e9e4f; }
+.quick-actions--after-trust { margin-top: 28px; }
+@media (max-width: 768px) {
+    .hero-trust { grid-template-columns: 1fr 1fr; padding: 8px 16px; gap: 4px 12px; }
+    .hero-trust li { padding: 0; border: 0 !important; }
+    .hero-trust li:first-child { grid-column: 1 / -1; }
+    .hero-trust li:last-child, .hero-trust span { display: none; }
+    .hero-trust strong { font-size: 13px; }
+    .quick-actions--after-trust { margin-top: 20px; }
+}
+
+/* Phone tile: "(click to copy)" only where clicking copies (desktop) */
+.copy-hint { display: none; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) { .copy-hint { display: inline; } }
+
+/* Homepage and city cards: WhatsApp button + number and call back */
+.test-card .book-btn { background-color: #25a24a; }
+.test-card .book-btn:hover { background-color: #1e8a3e; }
+.card-contact { margin: 8px 0 0; text-align: center; font-size: 13px; color: #888; }
+.card-contact a { color: #333; font-weight: 600; text-decoration: none; }
+.card-contact a:hover { text-decoration: underline; }
+
+/* Price card: call back button */
+.pkg-buy__callback { background: white; color: #1f2933; border: 2px solid #1f2933; }
+.pkg-buy__callback:hover { background: #f3f4f6; }
+
+/* Guidance note under the intro on test and package pages */
+.hero-note {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.92);
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Footer partner disclosure */
+.footer-disclosure { margin-top: 8px; font-size: 12px; color: #95a5a6; }
+
+/* About: partnership panel */
+.partner-panel {
+    margin-top: 22px;
+    max-width: 560px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    background: #eefaf1;
+    color: #333;
+}
+.partner-panel h2 { margin: 0 0 6px; font-size: 17px; color: #222; }
+.partner-panel p { margin: 0; font-size: 14px; line-height: 1.5; }
+
+/* Consent line under lead forms */
+.form-consent { margin: 2px 0 10px; font-size: 12px; color: #777; text-align: left; }
+.form-consent a { color: #555; text-decoration: underline; }

@@ -238,6 +238,7 @@ def package_page(p, cards):
                 <p class="cat-hero__type">{icon("package")}Health package</p>
                 <h1>{esc(p["short"])}</h1>
                 <p class="intro-copy">{esc(official["about"] if official and official.get("about") else p["summary"])}</p>
+                <p class="hero-note">Test information is for guidance only. Please consult your doctor for diagnosis and treatment.</p>
             </div>
         </section>
 
@@ -261,6 +262,7 @@ def package_page(p, cards):
 {mrp}{off}                </div>
 {save}                <a href="{whatsapp_link(p["name"])}" target="_blank" class="cta-btn cta-btn-whatsapp pkg-buy__btn">Book on WhatsApp</a>
                 <a href="tel:+919650461818" class="cta-btn cta-btn-call pkg-buy__btn">{icon("phone")}Call +91-9650461818</a>
+                <a href="#callback" class="cta-btn pkg-buy__btn pkg-buy__callback" data-callback>Request a call back</a>
                 <ul class="pkg-buy__points">
                     <li>Home sample collection included</li>
                     <li>NABL, CAP &amp; ISO certified partner labs</li>

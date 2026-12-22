@@ -74,7 +74,8 @@ def detail_page(kind, item, d, group, more_cards):
             <div class="hero-content">
                 <p class="cat-hero__type">{icon(group["icon"])}{esc(group["name"])}</p>
                 <h1>{esc(name)}</h1>
-{about}            </div>
+{about}                <p class="hero-note">Test information is for guidance only. Please consult your doctor for diagnosis and treatment.</p>
+            </div>
         </section>
 
         <section class="pkg-detail">
@@ -85,8 +86,9 @@ def detail_page(kind, item, d, group, more_cards):
             </div>
 
             <aside class="pkg-buy" aria-label="{'Price and booking' if item.get('price') else 'Booking'}">
-{price}                <a href="{PHONE_TEL}" class="cta-btn cta-btn-call pkg-buy__btn">{icon("phone")}Call {PHONE_DISPLAY}</a>
-                <a href="{whatsapp_link(name)}" target="_blank" class="cta-btn cta-btn-whatsapp pkg-buy__btn">Book on WhatsApp</a>
+{price}                <a href="{whatsapp_link(name)}" target="_blank" class="cta-btn cta-btn-whatsapp pkg-buy__btn">Book on WhatsApp</a>
+                <a href="{PHONE_TEL}" class="cta-btn cta-btn-call pkg-buy__btn">{icon("phone")}Call {PHONE_DISPLAY}</a>
+                <a href="#callback" class="cta-btn pkg-buy__btn pkg-buy__callback" data-callback>Request a call back</a>
             </aside>
         </section>
 {more}    </main>

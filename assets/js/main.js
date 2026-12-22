@@ -865,6 +865,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         '<form class="popup-form" id="popupForm">' +
                             '<input type="text" class="popup-input" id="popupName" placeholder="Name" required>' +
                             '<input type="tel" class="popup-input" id="popupPhone" placeholder="Phone No.*" required pattern="[0-9]{10}">' +
+                            '<p class="form-consent">By submitting you agree to a call/WhatsApp follow-up. <a href="/privacy-policy/">Privacy policy</a></p>' +
                             '<button type="submit" class="popup-submit">Submit</button>' +
                         '</form>' +
                     '</div>' +
