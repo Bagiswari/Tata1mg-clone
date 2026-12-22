@@ -82,13 +82,12 @@ def head(title, description, url, schemas):
     <!-- Google tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17905897099"></script>
     <!-- Google tag (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-472LWJVWXK"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=G-S0KSNL2SZ7"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){{dataLayer.push(arguments);}}
         gtag('js', new Date());
         gtag('config', 'AW-17905897099');
-        gtag('config', 'G-472LWJVWXK');
     </script>
 {blocks}</head>
 
