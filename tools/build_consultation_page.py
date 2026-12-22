@@ -47,9 +47,6 @@ REPORTS = [
 
 # Trust bar under the hero: (icon, value, label)
 TRUST = [
-    ('l-messages', '30L+', 'Total Consultations'),
-    ('l-calendar', '3k+', 'Daily Consultations'),
-    ('l-stethoscope', '22+', 'Specialities'),
     ('l-award', 'Certified', 'Doctors'),
     ('l-lock', '100%', 'Confidential'),
 ]

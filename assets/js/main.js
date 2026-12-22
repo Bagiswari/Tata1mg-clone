@@ -130,6 +130,7 @@ function track(name, params) {
 
 (function() {
     function pos(el) {
+        if (el.closest('.mobile-bar')) return 'sticky_bar';
         if (el.closest('header')) return 'header';
         if (el.closest('footer')) return 'footer';
         if (el.closest('.floating-contact')) return 'floating';
@@ -842,35 +843,107 @@ function initMobileMenu() {
 // ── Everything else after DOM is ready ───────────────────────────────
 document.addEventListener('DOMContentLoaded', function() {
 
-    // Lead popup
+    // ── Call-back popup ──
+    // Opens from any "Request a call back" button ([data-callback]). On pages that
+    // have the popup in their HTML it also opens once per visit after the visitor
+    // scrolls past half the page (never on the first screen). Other pages get the
+    // same popup added here, for the buttons only.
+    var searchQuery = new URLSearchParams(window.location.search).get('q');
+    var arrivedFromSearch = !!(searchQuery && document.getElementById('health-packages'));
+    var pageHasPopup = !!document.getElementById('popupOverlay');
+
+    if (!pageHasPopup) {
+        var popupHolder = document.createElement('div');
+        popupHolder.innerHTML =
+            '<div class="popup-overlay hidden" id="popupOverlay">' +
+                '<div class="popup-modal" role="dialog" aria-modal="true" aria-label="Request a call back">' +
+                    '<button class="popup-close" id="popupClose" aria-label="Close">✕</button>' +
+                    '<div class="popup-content">' +
+                        '<h2>How can we help?</h2>' +
+                        '<h3>Get assistance in booking a lab test!</h3>' +
+                        '<p>Our health advisors will connect to understand your needs.</p>' +
+                        '<form class="popup-form" id="popupForm">' +
+                            '<input type="text" class="popup-input" id="popupName" placeholder="Name" required>' +
+                            '<input type="tel" class="popup-input" id="popupPhone" placeholder="Phone No.*" required pattern="[0-9]{10}">' +
+                            '<button type="submit" class="popup-submit">Submit</button>' +
+                        '</form>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        document.body.insertBefore(popupHolder.firstChild, document.body.firstChild);
+    }
+
     var overlay = document.getElementById('popupOverlay');
     var closeBtn = document.getElementById('popupClose');
     var form    = document.getElementById('popupForm');
+    var popupSeenKey = 'callbackPopupShown';
+    var popupReturnFocus = null;
 
-    var searchQuery = new URLSearchParams(window.location.search).get('q');
-    var arrivedFromSearch = !!(searchQuery && document.getElementById('health-packages'));
-
-    if (overlay) {
-        // Show popup on load, unless this page opts out via <body data-autopopup="false">
-        // or the visitor just arrived from a search.
-        if (document.body.getAttribute('data-autopopup') !== 'false' && !arrivedFromSearch) {
-            overlay.classList.remove('hidden');
-        }
-
-        closeBtn.addEventListener('click', function() { overlay.classList.add('hidden'); });
-        overlay.addEventListener('click', function() { overlay.classList.add('hidden'); });
-        overlay.querySelector('.popup-modal').addEventListener('click', function(e) { e.stopPropagation(); });
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            var name  = document.getElementById('popupName').value;
-            var phone = document.getElementById('popupPhone').value;
-            var msg   = encodeURIComponent('Hi, I need assistance in booking a lab test.\nName: ' + name + '\nPhone: ' + phone);
-            window.open(SITE.whatsapp + '?text=' + msg, '_blank');
-            overlay.classList.add('hidden');
-            form.reset();
-        });
+    function openPopup() {
+        popupReturnFocus = document.activeElement;
+        overlay.classList.remove('hidden');
+        try { sessionStorage.setItem(popupSeenKey, '1'); } catch (err) {}
+        var first = document.getElementById('popupName');
+        if (first) first.focus();
     }
+    function closePopup() {
+        overlay.classList.add('hidden');
+        if (popupReturnFocus && popupReturnFocus.focus) popupReturnFocus.focus();
+    }
+    function popupSeen() {
+        try { return sessionStorage.getItem(popupSeenKey) === '1'; } catch (err) { return true; }
+    }
+
+    closeBtn.addEventListener('click', closePopup);
+    overlay.addEventListener('click', closePopup);
+    overlay.querySelector('.popup-modal').addEventListener('click', function(e) { e.stopPropagation(); });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closePopup();
+    });
+
+    document.addEventListener('click', function(e) {
+        var trigger = e.target.closest('[data-callback]');
+        if (!trigger) return;
+        e.preventDefault();
+        openPopup();
+    });
+
+    // Once per visit, after half the page, never over the first screen.
+    if (pageHasPopup && document.body.getAttribute('data-autopopup') !== 'false' && !arrivedFromSearch && !popupSeen()) {
+        var onScroll = function() {
+            var doc = document.documentElement;
+            var pastFirstScreen = window.scrollY > window.innerHeight;
+            var halfway = window.scrollY + window.innerHeight >= doc.scrollHeight * 0.5;
+            if (!pastFirstScreen || !halfway) return;
+            window.removeEventListener('scroll', onScroll);
+            if (!popupSeen() && overlay.classList.contains('hidden')) openPopup();
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name  = document.getElementById('popupName').value;
+        var phone = document.getElementById('popupPhone').value;
+        var msg   = encodeURIComponent('Hi, I need assistance in booking a lab test.\nName: ' + name + '\nPhone: ' + phone);
+        window.open(SITE.whatsapp + '?text=' + msg, '_blank');
+        overlay.classList.add('hidden');
+        form.reset();
+    });
+
+    // ── Mobile sticky bar: Call | WhatsApp | Call back (replaces the floating button on phones) ──
+    var bar = document.createElement('nav');
+    bar.className = 'mobile-bar';
+    bar.setAttribute('aria-label', 'Contact us');
+    bar.innerHTML =
+        '<a href="' + SITE.phoneTel + '" class="mobile-bar__btn">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Call</a>' +
+        '<a href="' + SITE.whatsapp + '?text=' + encodeURIComponent('Hi, I need help booking a lab test.') + '" target="_blank" class="mobile-bar__btn mobile-bar__btn--wa">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>WhatsApp</a>' +
+        '<button type="button" class="mobile-bar__btn" data-callback>' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1zM19 12h2a9 9 0 0 0-9-9v2a7 7 0 0 1 7 7zm-4 0h2a5 5 0 0 0-5-5v2a3 3 0 0 1 3 3z"/></svg>Call back</button>';
+    document.body.appendChild(bar);
+    document.body.classList.add('has-mobile-bar');
 
 
     // Search — Enter key & auto-clear
