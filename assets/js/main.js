@@ -973,6 +973,20 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!filterTestCards(searchQuery.toLowerCase(), core, 'all')) filterTestCards(searchQuery.toLowerCase(), core, 'any');
     }
 
+    // Contact page call-back form → WhatsApp
+    var callbackForm = document.getElementById('callbackForm');
+    if (callbackForm) {
+        callbackForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var val = function(id) { return document.getElementById(id).value.trim(); };
+            var lines = ['Hi, please call me back.', 'Name: ' + val('cbName'), 'Phone: ' + val('cbPhone')];
+            if (val('cbCity')) lines.push('City / pincode: ' + val('cbCity'));
+            if (val('cbTest')) lines.push('Test or package: ' + val('cbTest'));
+            window.open(SITE.whatsapp + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+            callbackForm.reset();
+        });
+    }
+
     // Contact page enquiry form → WhatsApp
     var contactForm = document.getElementById('contactForm');
     if (contactForm) {
